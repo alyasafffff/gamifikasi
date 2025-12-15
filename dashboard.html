@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIP Gamified Dashboard</title>
+    <style>
+        /* --- RESET & BASIC STYLE --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent; /* Hilangkan highlight biru di mobile */
+        }
+
+        body {
+            background-color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- MOBILE CONTAINER --- */
+        .mobile-container {
+            width: 375px;
+            height: 812px;
+            background-color: #f8fafc;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- HEADER SECTION --- */
+        .header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: white;
+            padding: 40px 20px 25px 20px;
+            border-bottom-right-radius: 25px;
+            border-bottom-left-radius: 25px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            background-color: #cbd5e1;
+            border-radius: 50%;
+            border: 3px solid #f59e0b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+        }
+
+        .user-info h2 { font-size: 18px; font-weight: 700; }
+        .user-info p { font-size: 13px; opacity: 0.8; margin-top: 2px; }
+
+        .level-badge {
+            background-color: #f59e0b;
+            color: #0f172a;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        /* --- XP PROGRESS BAR --- */
+        .xp-container { margin-top: 10px; }
+        .xp-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; font-weight: 600; color: #fbbf24; }
+        .progress-bar-bg { width: 100%; height: 10px; background-color: rgba(255,255,255,0.2); border-radius: 10px; overflow: hidden; }
+        .progress-bar-fill { height: 100%; width: 70%; background: linear-gradient(90deg, #f59e0b, #fbbf24); border-radius: 10px; }
+
+        /* --- STATS CARDS --- */
+        .stats-section {
+            padding: 0 20px;
+            margin-top: -20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 15px 10px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .stat-icon { font-size: 20px; margin-bottom: 5px; }
+        .stat-value { font-weight: 800; font-size: 16px; color: #0f172a; }
+        .stat-label { font-size: 11px; color: #64748b; margin-top: 2px; }
+
+        /* --- QUEST SECTION --- */
+        .quest-section {
+            padding: 25px 20px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .view-all { font-size: 12px; color: #3b82f6; text-decoration: none; }
+
+        /* QUEST ITEM (UPDATE CLICKABLE) */
+        .quest-card {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            border-left: 5px solid #3b82f6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            
+            /* Agar terlihat seperti Link tapi gaya Card */
+            text-decoration: none; 
+            color: inherit;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.2s;
+        }
+
+        /* Efek saat Hover (di komputer) */
+        .quest-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+
+        /* Efek saat Klik (seperti tombol HP) */
+        .quest-card:active {
+            transform: scale(0.98);
+            background-color: #f1f5f9;
+        }
+
+        .quest-card.urgent { border-left: 5px solid #ef4444; }
+
+        .quest-info h4 { font-size: 14px; color: #1e293b; margin-bottom: 4px; }
+        .quest-info p { font-size: 11px; color: #64748b; }
+
+        .reward-pill {
+            background-color: #ecfccb;
+            color: #4d7c0f;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* --- BOTTOM NAV --- */
+        .bottom-nav {
+            background: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: #94a3b8; font-size: 10px; gap: 4px; cursor: pointer; }
+        .nav-item.active { color: #1e3a8a; font-weight: bold; }
+        .nav-icon { font-size: 20px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <div class="header">
+            <div class="user-profile">
+                <div class="avatar">👨‍🎓</div>
+                <div class="user-info">
+                    <h2>Budi Santoso <span class="level-badge">Lvl. 15</span></h2>
+                    <p>Mahasiswa KIP - Sem. 3</p>
+                </div>
+            </div>
+
+            <div class="xp-container">
+                <div class="xp-label">
+                    <span>Rank: Scholar</span>
+                    <span>2450 / 3000 XP</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-value">3.65</div>
+                <div class="stat-label">IPK Saat Ini</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💎</div>
+                <div class="stat-value">1,250</div>
+                <div class="stat-label">Total Poin</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-value">95%</div>
+                <div class="stat-label">Kehadiran</div>
+            </div>
+        </div>
+
+        <div class="quest-section">
+            <div class="section-title">
+                Misi Hari Ini
+                <a href="#" class="view-all">Lihat Semua</a>
+            </div>
+
+            <a href="#" class="quest-card" onclick="alert('Membuka detail mata kuliah Statistik Dasar...')">
+                <div class="quest-info">
+                    <h4>Kuliah: Statistik Dasar</h4>
+                    <p>🕒 08.00 - 10.00 WIB | R. B204</p>
+                </div>
+                <div class="reward-pill">
+                    ⚡ +50 XP
+                </div>
+            </a>
+
+            <a href="#" class="quest-card urgent" onclick="alert('Segera upload makalah sebelum jam 23.59!')">
+                <div class="quest-info">
+                    <h4>Upload: Makalah Manajemen</h4>
+                    <p>⚠️ Deadline: Hari ini, 23.59 WIB</p>
+                </div>
+                <div class="reward-pill" style="background-color: #fee2e2; color:#b91c1c;">
+                    🏆 +100 XP
+                </div>
+            </a>
+
+            <a href="#" class="quest-card" onclick="alert('Masuk ke portal E-Learning...')">
+                <div class="quest-info">
+                    <h4>Kuis: Bahasa Inggris</h4>
+                    <p>🕒 13.00 WIB | E-Learning</p>
+                </div>
+                <div class="reward-pill">
+                    ⚡ +30 XP
+                </div>
+            </a>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item active">
+                <span class="nav-icon">🏠</span>
+                Home
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">📜</span>
+                Misi
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">🏆</span>
+                Rank
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">👤</span>
+                Profil
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

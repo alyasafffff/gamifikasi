@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIP Quest Log</title>
+    <style>
+        /* --- COPY STYLE DASAR DARI SEBELUMNYA --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: #e2e8f0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        
+        .mobile-container {
+            width: 375px; height: 812px; background-color: #f8fafc;
+            border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            overflow: hidden; position: relative; display: flex; flex-direction: column;
+        }
+
+        /* HEADER KHUSUS HALAMAN TUGAS */
+        .header-simple {
+            background: white; padding: 40px 20px 15px 20px;
+            border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between;
+        }
+        .page-title { font-size: 20px; font-weight: 800; color: #0f172a; }
+        .add-btn { background: #3b82f6; color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; border: none; cursor: pointer;}
+
+        /* TABS */
+        .tabs { display: flex; padding: 15px 20px; gap: 10px; }
+        .tab { padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; color: #64748b; background: #f1f5f9; border: none; cursor: pointer; }
+        .tab.active { background: #0f172a; color: white; }
+        .tab.urgent { background: #fee2e2; color: #b91c1c; }
+
+        /* QUEST LIST */
+        .quest-list { padding: 0 20px; flex-grow: 1; overflow-y: auto; }
+        .date-divider { font-size: 12px; color: #94a3b8; margin: 15px 0 10px 0; font-weight: 700; letter-spacing: 0.5px; }
+
+        /* TASK CARD STYLES */
+        .task-card {
+            background: white; padding: 15px; border-radius: 16px; margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; flex-direction: column; gap: 10px;
+            border-left: 5px solid #cbd5e1;
+        }
+
+        .task-card.high-priority { border-left-color: #ef4444; background: #fef2f2; }
+        .task-card.medium-priority { border-left-color: #f59e0b; }
+        .task-card.done { border-left-color: #22c55e; opacity: 0.6; }
+
+        .task-header { display: flex; justify-content: space-between; align-items: flex-start; }
+        .task-title { font-size: 15px; font-weight: 700; color: #1e293b; margin-bottom: 4px; }
+        .task-sub { font-size: 11px; color: #64748b; }
+        
+        /* DEADLINE TAG */
+        .deadline-tag {
+            font-size: 10px; padding: 4px 8px; border-radius: 6px; font-weight: 700; display: flex; align-items: center; gap: 4px;
+        }
+        .deadline-tag.red { background: #fee2e2; color: #b91c1c; }
+        .deadline-tag.yellow { background: #fef3c7; color: #d97706; }
+        .deadline-tag.green { background: #dcfce7; color: #166534; }
+
+        /* REWARD SECTION IN CARD */
+        .task-reward {
+            border-top: 1px dashed #cbd5e1; padding-top: 10px; margin-top: 5px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .xp-badge { font-size: 12px; font-weight: 700; color: #d97706; display: flex; align-items: center; gap: 5px; }
+        .action-btn { background: #0f172a; color: white; border: none; padding: 6px 14px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer;}
+        
+        /* BOTTOM NAV (Sama seperti sebelumnya) */
+        .bottom-nav { background: white; padding: 15px 30px; display: flex; justify-content: space-between; border-top: 1px solid #e2e8f0; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: #94a3b8; font-size: 10px; gap: 4px; }
+        .nav-item.active { color: #1e3a8a; font-weight: bold; }
+        .nav-icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <div class="header-simple">
+            <div class="page-title">Quest Log 📜</div>
+            <button class="add-btn">+</button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab urgent">Mendesak (2)</button>
+            <button class="tab active">Semua</button>
+            <button class="tab">Selesai</button>
+        </div>
+
+        <div class="quest-list">
+            
+            <div class="date-divider">DEADLINE MINGGU INI</div>
+
+            <div class="task-card high-priority">
+                <div class="task-header">
+                    <div>
+                        <div class="task-title">Makalah Pengantar Manajemen</div>
+                        <div class="task-sub">Matkul: Dasar Manajemen</div>
+                    </div>
+                    <div class="deadline-tag red">⏳ H-1 Hari</div>
+                </div>
+                <div class="task-reward">
+                    <div class="xp-badge">⚡ 100 XP + 🏅 Badge</div>
+                    <button class="action-btn">Kumpul Sekarang</button>
+                </div>
+            </div>
+
+            <div class="task-card medium-priority">
+                <div class="task-header">
+                    <div>
+                        <div class="task-title">Resume Jurnal Pendidikan</div>
+                        <div class="task-sub">Matkul: Filsafat Ilmu</div>
+                    </div>
+                    <div class="deadline-tag yellow">⚠️ H-3 Hari</div>
+                </div>
+                <div class="task-reward">
+                    <div class="xp-badge">⚡ 50 XP</div>
+                    <button class="action-btn" style="background: #e2e8f0; color: #475569;">Detail</button>
+                </div>
+            </div>
+
+            <div class="date-divider">SUDAH SELESAI</div>
+
+            <div class="task-card done">
+                <div class="task-header">
+                    <div>
+                        <div class="task-title">Laporan Keuangan Bulanan</div>
+                        <div class="task-sub">Kategori: Literasi Finansial</div>
+                    </div>
+                    <div class="deadline-tag green">✅ Tepat Waktu</div>
+                </div>
+                <div class="task-reward">
+                    <div class="xp-badge">Diterima: 50 XP</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item">
+                <span class="nav-icon">🏠</span>
+                Home
+            </div>
+            <div class="nav-item active">
+                <span class="nav-icon">📜</span>
+                Misi
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">🏆</span>
+                Rank
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">👤</span>
+                Profil
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

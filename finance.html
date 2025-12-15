@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIP Finance</title>
+    <style>
+        /* --- STYLE DASAR --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: #e2e8f0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        
+        .mobile-container {
+            width: 375px; height: 812px; background-color: #f8fafc;
+            border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            overflow: hidden; position: relative; display: flex; flex-direction: column;
+        }
+
+        /* HEADER */
+        .fin-header {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%); /* Green Theme for Money */
+            padding: 30px 20px 40px 20px; color: white; border-bottom-right-radius: 30px; border-bottom-left-radius: 30px;
+        }
+        
+        .budget-card {
+            background: white; color: #0f172a; border-radius: 20px; padding: 20px;
+            margin: -30px 20px 20px 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); text-align: center;
+        }
+        
+        .budget-label { font-size: 12px; color: #64748b; }
+        .budget-val { font-size: 26px; font-weight: 800; color: #059669; margin: 5px 0 15px 0; }
+        
+        /* PROGRESS BAR HEMAT */
+        .limit-bar-bg { height: 8px; background: #e2e8f0; border-radius: 10px; overflow: hidden; }
+        .limit-bar-fill { height: 100%; width: 60%; background: #059669; border-radius: 10px; }
+        .limit-text { display: flex; justify-content: space-between; font-size: 10px; margin-top: 5px; color: #64748b; }
+
+        /* DAILY MISSION */
+        .fin-content { padding: 0 20px; flex-grow: 1; overflow-y: auto; }
+        .section-head { font-size: 14px; font-weight: 700; color: #334155; margin-bottom: 10px; display: flex; align-items: center; gap: 5px;}
+
+        .fin-mission {
+            background: white; padding: 15px; border-radius: 15px; display: flex; align-items: center; gap: 15px;
+            margin-bottom: 10px; border: 1px solid #e2e8f0;
+        }
+        
+        .check-circle {
+            width: 24px; height: 24px; border: 2px solid #cbd5e1; border-radius: 50%;
+        }
+        .check-circle.checked { background: #059669; border-color: #059669; position: relative;}
+        .check-circle.checked::after { content: '✔'; color: white; font-size: 14px; position: absolute; left: 5px; top: 0px; }
+
+        .mission-text h4 { font-size: 13px; color: #1e293b; }
+        .mission-text p { font-size: 11px; color: #64748b; }
+        .mission-reward { font-size: 11px; font-weight: bold; color: #d97706; margin-left: auto; background: #fef3c7; padding: 3px 8px; border-radius: 8px;}
+
+        /* STREAK SAVING */
+        .streak-card {
+            background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 15px; padding: 15px;
+            display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;
+        }
+
+        /* NAV */
+        .bottom-nav { background: white; padding: 15px 30px; display: flex; justify-content: space-between; border-top: 1px solid #e2e8f0; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: #94a3b8; font-size: 10px; gap: 4px; }
+        .nav-icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <div class="fin-header">
+            <h3>Dompet KIP 💸</h3>
+            <p style="font-size: 12px; opacity: 0.8;">Kelola uang saku, raih reward!</p>
+        </div>
+
+        <div class="budget-card">
+            <div class="budget-label">Sisa Dana Bulan Ini</div>
+            <div class="budget-val">Rp 450.000</div>
+            
+            <div class="limit-bar-bg">
+                <div class="limit-bar-fill"></div>
+            </div>
+            <div class="limit-text">
+                <span>Terpakai: Rp 350rb</span>
+                <span>Limit: Rp 800rb</span>
+            </div>
+        </div>
+
+        <div class="fin-content">
+            <div class="streak-card">
+                <div>
+                    <h4 style="font-size:13px; color:#065f46;">🔥 Saving Streak</h4>
+                    <p style="font-size:10px; color:#047857;">Kamu hemat 5 hari berturut-turut!</p>
+                </div>
+                <div style="font-size:20px;">5🔥</div>
+            </div>
+
+            <div class="section-head">🎯 Misi Keuangan Harian</div>
+
+            <div class="fin-mission">
+                <div class="check-circle checked"></div>
+                <div class="mission-text">
+                    <h4>Catat Pengeluaran</h4>
+                    <p>Input jajan hari ini</p>
+                </div>
+                <div class="mission-reward">+20 XP</div>
+            </div>
+
+            <div class="fin-mission">
+                <div class="check-circle"></div>
+                <div class="mission-text">
+                    <h4>Puasa "Kopi Mahal"</h4>
+                    <p>Tidak beli kopi > 20rb hari ini</p>
+                </div>
+                <div class="mission-reward">+50 XP</div>
+            </div>
+
+            <div class="fin-mission">
+                <div class="check-circle"></div>
+                <div class="mission-text">
+                    <h4>Upload Bukti Nabung</h4>
+                    <p>Sisihkan Rp 10rb ke celengan</p>
+                </div>
+                <div class="mission-reward">+100 XP</div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item"><span class="nav-icon">🏠</span>Home</div>
+            <div class="nav-item"><span class="nav-icon">📜</span>Misi</div>
+            <div class="nav-item active" style="color:#059669; font-weight:bold;"><span class="nav-icon">💳</span>Keuangan</div>
+             <div class="nav-item"><span class="nav-icon">👤</span>Profil</div>
+        </div>
+    </div>
+</body>
+</html>
